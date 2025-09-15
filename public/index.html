@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เว็บแอปด่าแบบสุภาพ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+</head>
+<body>
+    <div class="feature"></div>
+
+    <main class="container">
+        <div class="content">
+
+            <div class="title-box">
+                <h1>คำพูดมากมาย ความหมายเจ็บเหมือนเดิม  🧘🏻‍♀️🧘🏻‍♀️🧘🏻‍♀️</h1>
+            </div>
+
+            <section class="generator-card">
+                <form id="scold-form">
+                    <label for="politeness-level">เลือกระดับความสุภาพ:</label>
+                    <div class="politeness-levels" id="politeness-levels">
+                        <button type="button" class="level-btn active" data-level="1">เด็กติ๋ม</button>
+                        <button type="button" class="level-btn" data-level="2">ทางการ</button>
+                        <button type="button" class="level-btn" data-level="3">วัยรุ่นกรุงรัตนโกสินทร์</button>
+                    </div>
+
+                    <label for="original-text">ป้อนข้อความที่ต้องการเกลา:</label>
+                    <textarea id="original-text" name="original-text" rows="3" required 
+                    placeholder="เช่น ทำงานช้ามาก, ไม่มีความรับผิดชอบเลย"></textarea>
+                    <div id="char-counter">0 / 200</div>
+                    <button type="submit" id="generate-btn" class="main-button">เสกคำสุภาพ</button>
+                </form>
+                <div id="result-area">
+                    <strong>ผลลัพธ์:</strong> <span id="polite-result"></span>
+                </div>
+                <div id="loader" class="loader">กำลังใช้ AI ช่วยคิด...</div>
+            </section>
+
+            <section class="history-container">
+                <div class="history-box">
+                    <h2>ประวัติการสร้าง</h2>
+                    <div id="history-list"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Favorites Sidebar -->
+    <aside id="favorites-sidebar" class="favorites-sidebar collapsed">
+        <div class="favorites-header">
+            <h2>รายการโปรด</h2>
+            <button id="toggle-favorites-btn"><i class="fa-solid fa-angle-left"></i></button>
+        </div>
+        <div id="favorites-list"></div>
+    </aside>
+
+    <!-- Show favorites button (when sidebar hidden) -->
+    <button id="show-favorites-btn" class="show-favorites-btn" title="แสดงรายการโปรด">
+        <i class="fa-solid fa-heart"></i>
+    </button>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <h2>แก้ไขข้อความต้นฉบับ</h2>
+            <textarea id="edit-text" rows="4"></textarea>
+            <div class="modal-actions">
+                <button id="cancel-edit-btn" class="actions-btn">ยกเลิก</button>
+                <button id="save-edit-btn" class="main-button">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

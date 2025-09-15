@@ -1,0 +1,402 @@
+:root {
+    --primary-color: #5f2b23;
+    --secondary-color: #9a8c98;
+    --background-color: #f2e9e4;
+    --card-background: rgba(255, 255, 255, 0.9);
+    --text-color: #22223b;
+    --danger-color: #c94242;
+    --success-color: #4a9d66;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background: #232323;
+    color: #000000;
+    font-family: system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Feature Background */
+.feature {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100vh;
+    background: url(https://www.senate.go.th/assets/portals/386/news/171.jpg) center center no-repeat;
+    background-size: 150%;
+    box-shadow: 0 -50px 20px -20px #232323 inset;
+}
+
+/* Container & Content */
+.container {
+    width: 100%;
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+    padding: 1.5rem;
+}
+
+.content {
+    width: 100%;
+    margin: 0 auto;
+    padding-top: 10vh;
+}
+
+/* Title Box */
+.title-box {
+    background: var(--card-background);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.title-box h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+/* Generator Card */
+.generator-card {
+    background: var(--card-background);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Politeness Buttons */
+.politeness-levels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.level-btn {
+    flex: 1 1 30%;
+    min-width: 90px;
+    padding: 0.6rem;
+    border: 1px solid var(--secondary-color);
+    background-color: transparent;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.level-btn.active {
+    background-color: #ab5a30;
+    color: #ffffff;
+    border-color: #ab5a30;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Textarea */
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--secondary-color);
+    font-size: 1rem;
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* Buttons */
+.main-button {
+    display: block;
+    width: 100%;
+    padding: 0.8rem;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.96);
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.main-button:hover {
+    background-color: #ff7300;
+}
+
+.main-button:disabled {
+    background-color: var(--secondary-color);
+    cursor: not-allowed;
+}
+
+#cancel-edit-btn {
+    background-color: transparent;      
+    color: var(--danger-color);         
+    border: 2px solid var(--danger-color); 
+    padding: 8px 16px;
+    margin-top: 1rem;            
+    border-radius: 8px;                
+    font-weight: bold;
+    cursor: pointer;             
+    transition: all 0.3s ease;          
+}
+
+#cancel-edit-btn:hover {
+    background-color: var(--danger-color);
+    color: white;                      
+    transform: scale(1.05);   
+}
+
+/* Result Area */
+#result-area {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #c9fadd;
+    border-left: 5px solid var(--success-color);
+    border-radius: 4px;
+    display: none;
+}
+
+/* Loader */
+.loader {
+    text-align: center;
+    padding: 1rem;
+    font-style: italic;
+    color: var(--secondary-color);
+    display: none;
+}
+
+/* History Section */
+.history-box {
+    background: var(--card-background);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.history-box h2 {
+    margin-top: 0;
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.history-container {
+    margin-top: 2rem;
+}
+
+.history-item {
+    background: var(--card-background);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.history-item strong {
+    color: #ab5a30;
+}
+
+.actions {
+    margin-top: 1rem;
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+}
+
+.actions button {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--secondary-color);
+    background-color: transparent;
+    color: var(--secondary-color);
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 0.5rem;
+    font-weight: bold;
+}
+
+.actions .delete-btn {
+    border-color: var(--danger-color);
+    color: var(--danger-color);
+}
+
+.actions button:hover {
+    opacity: 0.7;
+}
+
+/* Favorite Button */
+.favorite-btn {
+    border: none !important;
+    background: none !important;
+    color: var(--secondary-color) !important;
+    font-size: 1.2rem;
+    padding: 0.4rem 0.6rem !important;
+}
+
+.favorite-btn.favorited {
+    color: var(--danger-color) !important;
+}
+
+/* Favorites Sidebar */
+#favorites-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 100%;
+    background-color: var(--card-background);
+    box-shadow: -2px 0 8px rgba(0,0,0,0.2);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+}
+
+#favorites-sidebar.active {
+    transform: translateX(0);
+}
+
+.favorites-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.favorites-header h2 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+#toggle-favorites-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* Show Favorites Button */
+#show-favorites-btn {
+    position: fixed;
+    top: 20px;
+    right: 0;
+    padding: 10px 15px;
+    background-color: #ffffff;
+    color: #c94242;
+    border: none;
+    outline: none;
+    border-radius: 4px 0 0 4px;
+    cursor: pointer;
+    transform: translateX(0);
+    transition: transform 0.3s ease;
+    z-index: 1001;
+}
+
+#show-favorites-btn.active {
+    transform: translateX(-300px); /* same width as sidebar */
+}
+
+#show-favorites-btn i {
+    font-size: 1.2rem;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1002;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal h2 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.modal-content {
+    background-color: #ffffff;
+    margin: 15% auto;
+    padding: 1.5rem;
+    width: 90%;
+    max-width: 500px;
+    border-radius: var(--border-radius);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .title-box h1 {
+        font-size: 1.6rem;
+    }
+
+    .generator-card {
+        padding: 1rem;
+    }
+
+    .level-btn {
+        font-size: 0.8rem;
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title-box h1 {
+        font-size: 1.3rem;
+    }
+
+    .level-btn {
+        flex: 1 1 100%;
+    }
+
+    .main-button {
+        font-size: 1rem;
+    }
+}
